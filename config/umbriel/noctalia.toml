@@ -19,6 +19,31 @@ background_tint = "#13131388"
 badge = "#d8b9ffFF"
 workspace_background = "#131313FF"
 
+[colors.tab_bar]
+background = "#1f1f1fFF"
+text = "#c6c6c6FF"
+active = "#d8b9ffFF"
+active_text = "#401b6eFF"
+active_unfocused = "#474747FF"
+active_unfocused_text = "#e2e2e2FF"
+urgent = "#ffb4abFF"
+urgent_text = "#690005FF"
+
+[colors.title_bar]
+background = "#1f1f1fFF"
+background_unfocused = "#131313FF"
+text = "#e2e2e2FF"
+text_unfocused = "#c6c6c6FF"
+close = "#ffb4abFF"
+close_glyph = "#690005FF"
+close_glyph_hover = "#690005FF"
+maximize = "#d8b9ffFF"
+maximize_glyph = "#401b6eFF"
+maximize_glyph_hover = "#401b6eFF"
+minimize = "#cfc2daFF"
+minimize_glyph = "#352d40FF"
+minimize_glyph_hover = "#352d40FF"
+
 [[window_rule]]
 match.is_scratchpad = true
 border_color_focused = "#f2b7c1FF"

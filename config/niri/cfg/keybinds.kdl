@@ -44,7 +44,7 @@ binds {
 
     // -------------NOCTALIA v5------------
 
-    Super+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
+    Super+Ctrl+L                          hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock-and-suspend "; }
     Super+Escape                          hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
 
     Super+R                               hotkey-overlay-title="noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
@@ -53,21 +53,20 @@ binds {
     Super+Alt+R                           hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
 
     Super+M                               hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
-    Super+Ctrl+M                          hotkey-overlay-title="noctalia desktop widgets edit" { spawn-sh "noctalia msg desktop-widgets-edit"; }
-    Super+Alt+M                           hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg desktop-widgets-edit"; }
+    Super+Alt+M                           hotkey-overlay-title="noctalia desktop widgets edit" { spawn-sh "noctalia msg desktop-widgets-edit"; }
 
     Super+V                               hotkey-overlay-title="noctalia clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
-    Super+U                               hotkey-overlay-title="noctalia wall" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
-    Super+Ctrl+U                          hotkey-overlay-title="noctalia wallhaven" { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
+    Super+U                               hotkey-overlay-title="noctalia wallpaper" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Super+Alt+U                           hotkey-overlay-title="noctalia wallhaven" { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
 
     Super+P                               hotkey-overlay-title="Restart Noctalia" { spawn-sh "pkill -x noctalia; noctalia"; }
 
     Super+I                               hotkey-overlay-title="Cheatsheet" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
 
-    Super+Alt+B                           hotkey-overlay-title="calendar" { spawn-sh "noctalia msg panel-toggle control-center calendar"; }
-    Super+Ctrl+B                          hotkey-overlay-title="notifications history" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+    Super+X                               hotkey-overlay-title="audio settings" { spawn-sh "noctalia msg panel-toggle control-center audio"; }
+
+    Super+Ctrl+B                          hotkey-overlay-title="calendar" { spawn-sh "noctalia msg panel-toggle control-center calendar"; }
     Super+B                               hotkey-overlay-title="noctalia control" { spawn-sh "noctalia msg panel-toggle control-center"; }
 
     Super+F11                             hotkey-overlay-title="Monitor off" { spawn-sh "noctalia msg dpms-off"; }

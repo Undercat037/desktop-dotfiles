@@ -1,13 +1,13 @@
-config_version = 15
+config_version = 20
 
 [audio]
 enable_overdrive = true
-sound_volume = 0.50999998860061169
+sound_volume = 0.5099999886006117
 
 [backdrop]
-blur_intensity = 0.82999998144805431
+blur_intensity = 0.8299999814480543
 enabled = true
-tint_intensity = 0.61999998614192009
+tint_intensity = 0.6199999861419201
 
 [bar]
 order = [ "leftbar", "overlay" ]
@@ -70,7 +70,7 @@ order = [ "leftbar", "overlay" ]
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g2"
         members = [ "cpu", "ram", "temp" ]
         opacity = 1.0
@@ -81,7 +81,7 @@ order = [ "leftbar", "overlay" ]
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
         members = [ "network_tx", "network_rx" ]
         opacity = 1.0
@@ -92,7 +92,7 @@ order = [ "leftbar", "overlay" ]
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g3"
         members = [ "input_volume", "volume" ]
         opacity = 1.0
@@ -198,6 +198,24 @@ pinned = [
 reserve_space = false
 smart_auto_hide = true
 
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 800.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 1000.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 760.0
+
 [lockscreen]
 blurred_desktop = true
 
@@ -223,7 +241,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@WL-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -250,7 +268,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@WL-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -268,7 +286,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@WL-1", "loc
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
     box_width = 810.0
-    cx = 460.00222778320312
+    cx = 460.0022277832031
     cy = 865.3026123046875
     output = "winit"
     placement_height = 1048.0
@@ -277,7 +295,7 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@WL-1", "loc
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -293,8 +311,9 @@ widget_order = [ "lockscreen-login-box@winit", "lockscreen-login-box@WL-1", "loc
         show_weather = true
 
 [notification]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 border_color = "primary"
+colorize_icons = true
 filter_order = [ "filter" ]
 history_retention_hours = 5
 offset_y = 44
@@ -347,6 +366,7 @@ enabled = [
 clipboard_auto_paste = "off"
 clipboard_history_max_entries = 3000
 external_ip_enabled = true
+font_family = "Monaspace Krypton Light"
 niri_overview_type_to_launch_enabled = true
 password_style = "random"
 polkit_agent = true
@@ -381,6 +401,7 @@ polkit_agent = true
     filename_pattern = "Screenshot-%Y:%m:%d-%H:%M:%S"
     freeze_screen = true
     save_to_file = true
+    show_cursor = true
 
     [shell.session]
     grid = true
@@ -396,14 +417,14 @@ polkit_agent = true
         action = "lock_and_suspend"
         countdown_seconds = 0.0
         enabled = true
-        shortcut = "3"
+        shortcut = "2"
         variant = "default"
 
         [[shell.session.actions]]
         action = "logout"
         countdown_seconds = 0.0
         enabled = true
-        shortcut = "2"
+        shortcut = "3"
         variant = "default"
 
         [[shell.session.actions]]
@@ -414,19 +435,18 @@ polkit_agent = true
         variant = "default"
 
         [[shell.session.actions]]
-        action = "command"
-        command = "systemctl reboot --firmware"
+        action = "reboot_uefi"
+        command = "notify-send 'Noctalia' 'Custom session entry'"
         countdown_seconds = 0.0
         enabled = true
-        glyph = "reboot"
-        label = "ReBoot to UEFI"
+        shortcut = "5"
         variant = "default"
 
         [[shell.session.actions]]
         action = "shutdown"
         countdown_seconds = 0.0
         enabled = true
-        shortcut = "5"
+        shortcut = "6"
         variant = "destructive"
 
 [theme]
