@@ -33,7 +33,7 @@ binds {
     Super+Alt+C                           hotkey-overlay-title="Open Taskmgr: stacer" { spawn "stacer"; }
 
     Super+N                               hotkey-overlay-title="File Manager: Nautilus" { spawn-sh "nautilus --new-window"; }
-    Super+Alt+N                           hotkey-overlay-title="File Manager: Nemo" { spawn "nemo"; }
+    Super+Alt+N                           hotkey-overlay-title="File Manager: Nemo" { spawn "folio"; }
 
     Ctrl+F9                               hotkey-overlay-title="OBS record start" { spawn "obs-cmd" "recording" "start"; }
     Ctrl+F10                              hotkey-overlay-title="OBS record stop" { spawn "obs-cmd" "recording" "stop"; }
@@ -44,7 +44,7 @@ binds {
 
     // -------------NOCTALIA v5------------
 
-    Super+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
+    Super+Ctrl+L                          hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock-and-suspend "; }
     Super+Escape                          hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
 
     Super+R                               hotkey-overlay-title="noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
@@ -53,21 +53,20 @@ binds {
     Super+Alt+R                           hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
 
     Super+M                               hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg settings-toggle"; }
-    Super+Ctrl+M                          hotkey-overlay-title="noctalia desktop widgets edit" { spawn-sh "noctalia msg desktop-widgets-edit"; }
-    Super+Alt+M                           hotkey-overlay-title="noctalia settings" { spawn-sh "noctalia msg desktop-widgets-edit"; }
+    Super+Alt+M                           hotkey-overlay-title="noctalia desktop widgets edit" { spawn-sh "noctalia msg desktop-widgets-edit"; }
 
     Super+V                               hotkey-overlay-title="noctalia clipboard" { spawn-sh "noctalia msg panel-toggle clipboard"; }
 
-    Super+U                               hotkey-overlay-title="noctalia wall" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
-    Super+Ctrl+U                          hotkey-overlay-title="noctalia wallhaven" { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
+    Super+U                               hotkey-overlay-title="noctalia wallpaper" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Super+Alt+U                           hotkey-overlay-title="noctalia wallhaven" { spawn-sh "noctalia msg panel-toggle noctalia/wallhaven:browser"; }
 
     Super+P                               hotkey-overlay-title="Restart Noctalia" { spawn-sh "pkill -x noctalia; noctalia"; }
 
     Super+I                               hotkey-overlay-title="Cheatsheet" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
 
-    Super+Alt+B                           hotkey-overlay-title="calendar" { spawn-sh "noctalia msg panel-toggle control-center calendar"; }
-    Super+Ctrl+B                          hotkey-overlay-title="notifications history" { spawn-sh "noctalia msg panel-toggle control-center notifications"; }
+    Super+X                               hotkey-overlay-title="audio settings" { spawn-sh "noctalia msg panel-toggle control-center audio"; }
+
+    Super+Alt+B                          hotkey-overlay-title="Taskmgr" { spawn-sh "noctalia msg panel-toggle tordex/processes:panel"; }
     Super+B                               hotkey-overlay-title="noctalia control" { spawn-sh "noctalia msg panel-toggle control-center"; }
 
     Super+F11                             hotkey-overlay-title="Monitor off" { spawn-sh "noctalia msg dpms-off"; }
@@ -101,20 +100,22 @@ binds {
     Super+S                               { focus-workspace-down; }
 
 
-
-    Super+Shift+Left                      { move-column-left; }
+    Super+Shift+W                         { move-window-to-workspace-up; }
     Super+Shift+A                         { move-column-left; }
-
-    Super+Shift+Right                     { move-column-right; }
+    Super+Shift+S                         { move-window-to-workspace-down; }
     Super+Shift+D                         { move-column-right; }
 
-    Super+Shift+UP                        { move-window-up; }
-    Super+Alt+W                           { move-window-up; }
-    Super+Shift+W                         { move-window-to-workspace-up; }
+    Super+Shift+UP                        { move-window-to-workspace-up; }
+    Super+Shift+Left                      { move-column-left; }
+    Super+Shift+Down                      { move-window-to-workspace-down; }
+    Super+Shift+Right                     { move-column-right; }
 
-    Super+Shift+Down                      { move-window-down; }
-    Super+Alt+S                           { move-window-down; }
-    Super+Shift+S                         { move-window-to-workspace-down; }
+    Super+Alt+W                         { move-window-to-workspace-up; }
+    Super+Alt+A                         { move-column-left; }
+    Super+ALt+S                         { move-window-to-workspace-down; }
+    Super+Alt+D                         { move-column-right; }
+
+
 
 
 
@@ -170,12 +171,13 @@ binds {
     Super+CTRL+W                          { set-window-height "-5%"; }
     Super+CTRL+S                          { set-window-height "+5%"; }
 
+
     // ─── Superes ───
     Super+F                               { toggle-window-floating; }
     Super+Shift+F                         { toggle-column-tabbed-display; }
 
     Super+CTRL+E                          { expand-column-to-available-width; }
-    Super+ALT+E                           { center-column; }
+    Super+ALT+E                           { expand-column-to-available-width; }
     Super+E                               { fullscreen-window; }
     Super+Shift+E                         { expand-column-to-available-width; }
 
